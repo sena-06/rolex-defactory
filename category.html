@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Rolex</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="category.html">Category</a>
+      <a href="collection.html">Collection</a>
+      <a href="blogs.html" class="active">Blogs</a>
+      <a href="login.html">Login</a>
+      <input 
+        type="text" 
+        placeholder="Search (huruf awal)..." 
+        class="search-box" 
+        id="searchInput"
+      />
+    </nav>
+  </header>
+
+  <section class="promo-banner">
+    <div class="promo-text">
+      <h2>30% OFF</h2>
+      <p>QUICK SHIPPING • EASY PAYMENT • RETURN AND EXCHANGES</p>
+      <a href="#" class="btn">SHOP NOW</a>
+    </div>
+  </section>
+
+  <section class="featured-products">
+    <h2>Featured Products</h2>
+
+    <div class="product-grid" id="productGrid">
+
+      <div class="product-card" data-name="rolex cosmograph daytona">
+        <img src="Rolex Cosmograph Daytona _ Triumph of Performance _ Rolex®.jpg" alt="Rolex Daytona">
+        <h3>Cosmograph Daytona</h3>
+        <p>$35,000</p>
+      </div>
+
+      <div class="product-card" data-name="rolex datejust 41">
+        <img src="Rolex Datejust - Find your Rolex.jpg" alt="Rolex Datejust 41">
+        <h3>Datejust 41</h3>
+        <p>$12,000</p>
+      </div>
+
+      <div class="product-card" data-name="rolex day-date white gold">
+        <img src="Rolex Day-Date 40 watch_ 18 ct white gold - m228239-0076.jpg" alt="Rolex Day-Date">
+        <h3>Day-Date White Gold</h3>
+        <p>$18,000</p>
+      </div>
+
+      <div class="product-card" data-name="rolex datejust">
+        <img src="Rolex Datejust Black Dial - Diamond Hour Markers With 4 Carats Of Diam.jpg" alt="Rolex Datejust">
+        <h3>Datejust</h3>
+        <p>$45,000</p>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+  const searchInput = document.getElementById("searchInput");
+  const products = Array.from(document.querySelectorAll(".product-card"));
+
+  searchInput.addEventListener("input", function () {
+    const value = searchInput.value.trim().toLowerCase();
+
+    // Jika kosong, tampilkan semua
+    if (value === "") {
+      products.forEach(p => p.style.display = "block");
+      return;
+    }
+
+    let found = false;
+
+    products.forEach(product => {
+      const name = product.dataset.name.toLowerCase();
+
+      // tampilkan hanya 1 produk yang cocok
+      if (!found && name.includes(value)) {
+        product.style.display = "block";
+        found = true;
+      } else {
+        product.style.display = "none";
+      }
+    });
+  });
+</script>
+
+
+</body>
+</html>

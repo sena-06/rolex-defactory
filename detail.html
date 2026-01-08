@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch Detail | LuxuryTime</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">LuxuryTime</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="category.html">Category</a>
+      <a href="collection.html">Collection</a>
+      <a href="login.html">Login</a>
+      <input type="text" placeholder="Search..." class="search-box" />
+    </nav>
+  </header>
+
+  <!-- DETAIL SECTION -->
+  <section class="detail-section">
+    <div class="detail-content">
+
+      <!-- TEXT -->
+      <div class="detail-text">
+        <h1 id="watch-name">Watch Name</h1>
+
+        <p class="subtitle" id="watch-subtitle"></p>
+
+        <p class="description" id="watch-description"></p>
+
+        <div class="price" id="watch-price"></div>
+
+        <a href="collection.html" class="btn">Back to Collection</a>
+      </div>
+
+      <!-- IMAGE -->
+      <div class="detail-image">
+        <img id="watch-image" src="" alt="Luxury Watch">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCRIPT -->
+  <script>
+    const watches = {
+      "land-dweller": {
+        name: "Land-Dweller",
+        subtitle: "36 mm stainless steel with a modern Flat Jubilee bracelet.",
+        description: `
+          Suitable for both everyday and formal occasions.<br><br>
+          <strong>Key Characteristics:</strong><br>
+          • 36 mm case size<br>
+          • Integrated Flat Jubilee bracelet<br>
+          • Honeycomb dial with refined finish
+        `,
+        price: "$43,300 USD",
+        image: "assets/land-dweller-detail.png"
+      },
+
+      "day-date": {
+        name: "Day-Date",
+        subtitle: "A symbol of prestige worn by world leaders.",
+        description: `
+          Known as the ultimate status watch.<br><br>
+          <strong>Key Characteristics:</strong><br>
+          • 18 ct yellow gold case<br>
+          • Full day and date display<br>
+          • Iconic Presidential bracelet
+        `,
+        price: "$38,900 USD",
+        image: "assets/day-date-detail.png"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const watchKey = params.get("watch");
+
+    if (watches[watchKey]) {
+      document.getElementById("watch-name").innerHTML = watches[watchKey].name;
+      document.getElementById("watch-subtitle").innerHTML = watches[watchKey].subtitle;
+      document.getElementById("watch-description").innerHTML = watches[watchKey].description;
+      document.getElementById("watch-price").innerHTML = watches[watchKey].price;
+      document.getElementById("watch-image").src = watches[watchKey].image;
+    } else {
+      document.getElementById("watch-name").innerHTML = "Watch Not Found";
+      document.getElementById("watch-description").innerHTML =
+        "The selected watch does not exist.";
+    }
+  </script>
+
+</body>
+</html>

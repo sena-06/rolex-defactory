@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page" style="background-image: url('download (9).jpg');">
+  <div class="auth-container">
+    <h2>Login</h2>
+
+    <form id="loginForm">
+      <input type="text" placeholder="USER NAME" required />
+      <input type="password" placeholder="PASSWORD" required />
+      <button type="submit">Login</button>
+      <p>Belum punya akun? <a href="register.html">Registrasi</a></p>
+    </form>
+
+  </div>
+
+  <!-- JavaScript Alert Login -->
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault(); // mencegah reload halaman
+
+      alert("Login berhasil!");
+
+      // pindah ke halaman utama
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>

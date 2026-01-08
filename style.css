@@ -1,0 +1,507 @@
+/* === Global Styles === */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* === Navbar === */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000;
+  color: #fff;
+  padding: 1rem 2rem;
+}
+
+.navbar nav a {
+  color: #fff;
+  margin: 0 1rem;
+  text-decoration: none;
+}
+
+.navbar nav a:hover {
+  color: #cfa670;
+}
+
+.search-box {
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: none;
+}
+
+/* === Buttons === */
+.btn {
+  background: #cfa670;
+  color: #000;
+  padding: 0.75rem 1.5rem;
+  margin: 0.5rem;
+  text-decoration: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #b8935f;
+}
+
+/* === Hero Section (Home) === */
+.hero.luxury {
+  background: url('luxury-watch.jpeg') no-repeat center center/cover;
+  color: #fff;
+  text-align: center;
+  padding: 10rem 2rem;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+
+
+/* === Promo Banner (Category) === */
+.promo-banner {
+  background: url('luxury-watch.jpeg') no-repeat center center/cover;
+  color: #fff;
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+/* === Featured Products (Category) === */
+.featured-products {
+  padding: 2rem;
+}
+
+.featured-products h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.product-grid {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* === Product Card === */
+.product-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  width: 220px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.product-card h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.product-card p {
+  font-weight: bold;
+  color: #cfa670;
+}
+
+/* === Collection Section === */
+.collection-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* === Watch Card (Collection) === */
+.watch-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 15px;
+  color: #fff;
+  gap: 2rem;
+  min-height: 220px;
+}
+
+.watch-card.blue {
+  background: linear-gradient(to right, #003366, #336699);
+}
+
+.watch-card.gold {
+  background: linear-gradient(to right, #8b5e3c, #d4af37);
+}
+
+.watch-text {
+  max-width: 55%;
+}
+
+.watch-text h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.watch-text p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.watch-text a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* === Watch Image === */
+.watch-image img {
+  width: 260px;
+  max-width: 100%;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+}
+
+/* === Responsive Collection === */
+@media (max-width: 768px) {
+  .watch-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .watch-text {
+    max-width: 100%;
+  }
+
+  .watch-image img {
+    width: 200px;
+  }
+}
+
+/* ================================================= */
+/* === DETAIL PAGE (DESCRIPTION) =================== */
+/* ================================================= */
+
+.detail-section {
+  background: linear-gradient(to right, #0a2a43, #123c5a);
+  padding: 4rem 2rem;
+  color: #fff;
+}
+
+.detail-content {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.detail-text {
+  max-width: 55%;
+}
+
+.detail-text h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.detail-text .subtitle {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.detail-text .description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.detail-text .price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+/* === Detail Image === */
+.detail-image img {
+  width: 320px;
+  max-width: 100%;
+  filter: drop-shadow(0 15px 30px rgba(0,0,0,0.6));
+}
+
+/* === Responsive Detail Page === */
+@media (max-width: 768px) {
+  .detail-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .detail-text {
+    max-width: 100%;
+  }
+}
+
+/* === Auth Page (Login/Register) === */
+.auth-page {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= AUTH PAGE ================= */
+.auth-page {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Box Login */
+.auth-container {
+  background: rgba(0, 0, 0, 0.65);
+  padding: 40px 35px;
+  width: 360px;
+  border-radius: 10px;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Judul */
+.auth-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+}
+
+/* Form */
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Input */
+.auth-container input {
+  background: transparent;
+  border: 1px solid #cfa670;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+}
+
+/* Placeholder */
+.auth-container input::placeholder {
+  color: #ccc;
+  letter-spacing: 1px;
+}
+
+/* Fokus */
+.auth-container input:focus {
+  outline: none;
+  border-color: #f5c27a;
+}
+
+/* Button */
+.auth-container button {
+  background: #cfa670;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.auth-container button:hover {
+  background: #e1b777;
+}
+
+/* Link */
+.auth-container p {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.auth-container a {
+  color: #cfa670;
+  text-decoration: none;
+}
+
+.auth-container a:hover {
+  text-decoration: underline;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .auth-container {
+    width: 90%;
+    padding: 30px 20px;
+  }
+}
+
+
+/* ===== COLLECTION NAV ===== */
+.collection-nav {
+  background: #111;
+  padding: 10px 40px;
+  display: flex;
+  gap: 25px;
+}
+
+.collection-nav a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.collection-nav a.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ===== DETAIL HERO ===== */
+.detail-hero {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 60px;
+}
+
+.detail-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #fff;
+}
+
+/* TEXT */
+.detail-text {
+  max-width: 55%;
+}
+
+.detail-text h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.detail-text .desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+.detail-text ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 25px;
+}
+
+.detail-text ul li {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+/* BACK LINK */
+.back-link {
+  color: #cfa670;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+/* IMAGE */
+.detail-image img {
+  width: 320px;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.6));
+}
+
+/* ================================================= */
+/* ===== MOBILE FIX CLASSIQ (NO HTML CHANGE) ======= */
+/* ================================================= */
+
+@media (max-width: 768px) {
+
+  /* SECTION */
+  .collection-section {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  /* CARD */
+  .watch-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 16px;
+    min-height: unset;
+  }
+
+  /* TEXT */
+  .watch-text {
+    max-width: 100%;
+  }
+
+  .watch-text h2 {
+    font-size: 1.6rem;
+  }
+
+  .watch-text p {
+    font-size: 0.9rem;
+  }
+
+  .watch-text a {
+    font-size: 0.85rem;
+  }
+
+  /* IMAGE */
+  .watch-image {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .watch-image img {
+    width: 180px;
+  }
+
+  /* NAVBAR */
+  .navbar nav {
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .navbar nav a {
+    font-size: 0.8rem;
+  }
+}
+

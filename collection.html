@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection - All</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR UTAMA ===== -->
+  <header class="navbar">
+    <div class="logo">Rolex</div>
+
+    <nav class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="category.html">Category</a>
+      <a href="collection.html" style="color:#cfa670;">Collection</a>
+      <a href="blogs.html" class="active">Blogs</a>
+      <a href="login.html">Login</a>
+
+      <!-- SEARCH -->
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search (huruf awal)..."
+        onkeyup="filterWatches()"
+        class="nav-search"
+      >
+    </nav>
+  </header>
+
+  <!-- ===== NAVBAR COLLECTION ===== -->
+  <section class="promo-banner">
+    <nav>
+      <a href="collection.html" class="btn">ALL</a>
+      <a href="classiq.html" class="btn">CLASSIQ</a>
+      <a href="professional.html" class="btn">PROFESIONAL</a>
+    </nav>
+  </section>
+
+  <!-- ===== COLLECTION ALL ===== -->
+  <section class="collection-section">
+
+    <!-- Land-Dweller -->
+    <div class="watch-card blue" style="
+  background:
+  linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.2)),
+  url('The new Rolex Land-Dweller.jpg') center/cover no-repeat;
+">
+      <div class="watch-text">
+        <h2>Land-Dweller</h2>
+        <p>A NEW PERSPECTIVE</p>
+        <a href="land-dweller.html">description &gt;</a>
+      </div>
+      <div class="watch-image">
+        <img src="Rolex_Land-Dweller_40_watch__18_ct_Everose_gold_-_m127335-0001-removebg-preview.png">
+      </div>
+    </div>
+
+    <!-- Day-Date -->
+    <div class="watch-card blue" style="
+  background:
+  linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.2)),
+  url('download (6).jpg') center/cover no-repeat;
+">
+      <div class="watch-text">
+        <h2>Day-Date</h2>
+        <p>A witness to some of History's most pivotal moments</p>
+        <a href="day-date.html">description &gt;</a>
+      </div>
+      <div class="watch-image">
+        <img src="download__6_-removebg-preview.png">
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== JAVASCRIPT SEARCH ===== -->
+  <script>
+    function filterWatches() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.querySelectorAll(".watch-card");
+
+      cards.forEach(card => {
+        const name = card.dataset.name;
+
+        if (name.startsWith(input) || input === "") {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
